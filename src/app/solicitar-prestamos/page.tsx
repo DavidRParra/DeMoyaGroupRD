@@ -32,7 +32,17 @@ interface FullRequestDTO {
     comerciales: ComercyReference[];
 }
 
+const referenceTabs = [
+    { id: "familiares", label: "Familiares" },
+    { id: "personales", label: "Referencias personales" },
+    { id: "comerciales", label: "Referencias comerciales" },
+] as const;
+
+type ReferenceTab = (typeof referenceTabs)[number]["id"];
+
 function Page() {
+    const [activeTab, setActiveTab] = useState<ReferenceTab>("familiares");
+
     // --- ESTADO INICIAL ---
     const [formData, setFormData] = useState<FullRequestDTO>({
         appointment: {
@@ -116,7 +126,25 @@ function Page() {
                 </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="flex flex-col space-y-6 w-full max-w-[1200px] text-[1.1rem] md:text-[1.4rem] border border-red-500 bg-white p-4 md:p-8 rounded-2xl shadow-lg">
+            <form
+                onSubmit={handleSubmit}
+                onInvalidCapture={(event) => {
+                    const field = event.target as HTMLElement;
+                    const panel = field.closest<HTMLElement>("[data-reference-tab]");
+                    const tab = referenceTabs.find(({ id }) => id === panel?.dataset.referenceTab);
+
+                    if (!tab || tab.id === activeTab) return;
+
+                    event.preventDefault();
+                    const firstInvalid = event.currentTarget.querySelector(
+                        "input:invalid, select:invalid, textarea:invalid"
+                    );
+                    if (field !== firstInvalid) return;
+
+                    setActiveTab(tab.id);
+                    requestAnimationFrame(() => field.focus());
+                }}
+                className="flex flex-col space-y-6 w-full max-w-[1200px] text-[1.1rem] md:text-[1.4rem] border border-red-500 bg-white p-4 md:p-8 rounded-2xl shadow-lg">
                 <ScaleIn>
                     
                     {/* SECCION 1 */}
@@ -224,53 +252,83 @@ function Page() {
                         </div>
                     </div>
 
-                    {/* REFERENCIAS FAMILIARES */}
-                    <div className="flex flex-col w-full border-red-500 border my-6 p-4 rounded-xl">
-                        <label className="text-red-500 font-semibold self-center text-center mb-4">3 Familiares que no vivan con usted*</label>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-                            {formData.familiares.map((ref, i) => (
-                                <div key={i} className="flex flex-col gap-2 p-3 border rounded-lg bg-gray-50">
-                                    <label className="font-medium text-gray-700">Familiar {i+1}*</label>
-                                    <input required type="text" placeholder="Nombre" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.firstName} onChange={(e) => handleRefChange('familiares', i, 'firstName', e.target.value)}/>
-                                    <input required type="text" placeholder="Apellido" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.lastName} onChange={(e) => handleRefChange('familiares', i, 'lastName', e.target.value)}/>
-                                    <input required type="number" placeholder="Telefono" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.phoneNumber || ''} onChange={(e) => handleRefChange('familiares', i, 'phoneNumber', e.target.value)}/>
-                                    <input required type="text" placeholder="Direccion" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.field1} onChange={(e) => handleRefChange('familiares', i, 'field1', e.target.value)}/>
-                                    <input required type="text" placeholder="Parentesco" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.relationshipClient} onChange={(e) => handleRefChange('familiares', i, 'relationshipClient', e.target.value)}/>
-                                </div>
+                    <section className="mt-8 border-t border-gray-200 pt-6">
+                        <h2 className="mb-4 text-xl font-semibold text-gray-900">Referencias</h2>
+                        <div role="group" aria-label="Tipo de referencia" className="flex flex-wrap gap-2">
+                            {referenceTabs.map(({ id, label }) => (
+                                <button
+                                    key={id}
+                                    type="button"
+                                    aria-pressed={activeTab === id}
+                                    onClick={() => setActiveTab(id)}
+                                    className={"rounded-lg border px-4 py-2 font-medium " + (
+                                        activeTab === id
+                                            ? "border-[#DE3933] bg-[#DE3933] text-white"
+                                            : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                                    )}
+                                >
+                                    {label}
+                                </button>
                             ))}
                         </div>
-                    </div>
 
-                    {/* REFERENCIAS PERSONALES */}
-                    <div className="flex flex-col w-full border-red-500 border my-6 p-4 rounded-xl">
-                        <label className="text-red-500 font-semibold self-center text-center mb-4">3 Referencias Personales*</label>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-                            {formData.personales.map((ref, i) => (
-                                <div key={i} className="flex flex-col gap-2 p-3 border rounded-lg bg-gray-50">
-                                    <label className="font-medium text-gray-700">Referencia {i+1}*</label>
-                                    <input required type="text" placeholder="Nombre" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.firstName} onChange={(e) => handleRefChange('personales', i, 'firstName', e.target.value)}/>
-                                    <input required type="text" placeholder="Apellido" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.lastName} onChange={(e) => handleRefChange('personales', i, 'lastName', e.target.value)}/>
-                                    <input required type="number" placeholder="Telefono" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.phoneNumber || ''} onChange={(e) => handleRefChange('personales', i, 'phoneNumber', e.target.value)}/>
-                                </div>
-                            ))}
+                        {/* REFERENCIAS FAMILIARES */}
+                        <div
+                            data-reference-tab="familiares"
+                            className={(activeTab === "familiares" ? "flex flex-col " : "hidden ") + "w-full border-red-500 border my-6 p-4 rounded-xl"}
+                        >
+                            <label className="text-red-500 font-semibold self-center text-center mb-4">3 Familiares que no vivan con usted*</label>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+                                {formData.familiares.map((ref, i) => (
+                                    <div key={i} className="flex flex-col gap-2 p-3 border rounded-lg bg-gray-50">
+                                        <label className="font-medium text-gray-700">Familiar {i+1}*</label>
+                                        <input required type="text" placeholder="Nombre" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.firstName} onChange={(e) => handleRefChange('familiares', i, 'firstName', e.target.value)}/>
+                                        <input required type="text" placeholder="Apellido" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.lastName} onChange={(e) => handleRefChange('familiares', i, 'lastName', e.target.value)}/>
+                                        <input required type="number" placeholder="Telefono" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.phoneNumber || ''} onChange={(e) => handleRefChange('familiares', i, 'phoneNumber', e.target.value)}/>
+                                        <input required type="text" placeholder="Direccion" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.field1} onChange={(e) => handleRefChange('familiares', i, 'field1', e.target.value)}/>
+                                        <input required type="text" placeholder="Parentesco" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.relationshipClient} onChange={(e) => handleRefChange('familiares', i, 'relationshipClient', e.target.value)}/>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                    </div>
 
-                    {/* REFERENCIAS COMERCIALES */}
-                    <div className="flex flex-col w-full border-red-500 border my-6 p-4 rounded-xl">
-                        <label className="text-red-500 font-semibold self-center text-center mb-4">3 Referencias Comerciales*</label>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-                            {formData.comerciales.map((ref, i) => (
-                                <div key={i} className="flex flex-col gap-2 p-3 border rounded-lg bg-gray-50">
-                                    <label className="font-medium text-gray-700">Referencia {i+1}*</label>
-                                    <input required type="text" placeholder="Empresa" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.company} onChange={(e) => handleRefChange('comerciales', i, 'company', e.target.value)}/>
-                                    <input required type="text" placeholder="Contacto" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.contact} onChange={(e) => handleRefChange('comerciales', i, 'contact', e.target.value)}/>
-                                    <input required type="text" placeholder="Cargo" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.positionRef} onChange={(e) => handleRefChange('comerciales', i, 'positionRef', e.target.value)}/>
-                                    <input required type="number" placeholder="Telefono" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.phoneNumber || ''} onChange={(e) => handleRefChange('comerciales', i, 'phoneNumber', e.target.value)}/>
-                                </div>
-                            ))}
+                        {/* REFERENCIAS PERSONALES */}
+                        <div
+                            data-reference-tab="personales"
+                            className={(activeTab === "personales" ? "flex flex-col " : "hidden ") + "w-full border-red-500 border my-6 p-4 rounded-xl"}
+                        >
+                            <label className="text-red-500 font-semibold self-center text-center mb-4">3 Referencias Personales*</label>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+                                {formData.personales.map((ref, i) => (
+                                    <div key={i} className="flex flex-col gap-2 p-3 border rounded-lg bg-gray-50">
+                                        <label className="font-medium text-gray-700">Referencia {i+1}*</label>
+                                        <input required type="text" placeholder="Nombre" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.firstName} onChange={(e) => handleRefChange('personales', i, 'firstName', e.target.value)}/>
+                                        <input required type="text" placeholder="Apellido" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.lastName} onChange={(e) => handleRefChange('personales', i, 'lastName', e.target.value)}/>
+                                        <input required type="number" placeholder="Telefono" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.phoneNumber || ''} onChange={(e) => handleRefChange('personales', i, 'phoneNumber', e.target.value)}/>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                    </div>
+
+                        {/* REFERENCIAS COMERCIALES */}
+                        <div
+                            data-reference-tab="comerciales"
+                            className={(activeTab === "comerciales" ? "flex flex-col " : "hidden ") + "w-full border-red-500 border my-6 p-4 rounded-xl"}
+                        >
+                            <label className="text-red-500 font-semibold self-center text-center mb-4">3 Referencias Comerciales*</label>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+                                {formData.comerciales.map((ref, i) => (
+                                    <div key={i} className="flex flex-col gap-2 p-3 border rounded-lg bg-gray-50">
+                                        <label className="font-medium text-gray-700">Referencia {i+1}*</label>
+                                        <input required type="text" placeholder="Empresa" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.company} onChange={(e) => handleRefChange('comerciales', i, 'company', e.target.value)}/>
+                                        <input required type="text" placeholder="Contacto" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.contact} onChange={(e) => handleRefChange('comerciales', i, 'contact', e.target.value)}/>
+                                        <input required type="text" placeholder="Cargo" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.positionRef} onChange={(e) => handleRefChange('comerciales', i, 'positionRef', e.target.value)}/>
+                                        <input required type="number" placeholder="Telefono" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.phoneNumber || ''} onChange={(e) => handleRefChange('comerciales', i, 'phoneNumber', e.target.value)}/>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
 
                     <div className="flex justify-center items-center w-full mt-8">
                         <button type="submit" className="bg-[#DE3933] text-white px-8 py-3 rounded-xl hover:bg-[#c32a2a] transition-colors duration-300 text-[1.4rem] font-medium shadow-md cursor-pointer">

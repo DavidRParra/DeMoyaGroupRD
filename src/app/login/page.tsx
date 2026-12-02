@@ -29,14 +29,14 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center p-5">
+        <div className="login-page flex flex-1 items-center justify-center bg-gray-100 p-3">
             <div
-                className="w-full max-w-6xl min-h-[580px] bg-white rounded-2xl
+                className="w-full max-w-6xl min-h-[560px] bg-white rounded-2xl
                            shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-2
                            border border-gray-200"
             >
-                <div className="flex flex-col justify-center p-8 md:p-12 lg:p-14">
-                    <h1 className="text-3xl lg:text-4xl font-bold text-center text-gray-900">
+                <div className="flex flex-col justify-center p-8 md:px-12 md:py-10 lg:px-14 lg:py-12">
+                    <h1 className="text-3xl lg:text-4xl font-bold text-center text-[#DD3B37]">
                         De Moya Group &amp; Asociados
                     </h1>
 
@@ -152,10 +152,10 @@ export default function LoginPage() {
                     </div>
                 </div>
 
-                <div className="hidden md:flex items-center justify-center bg-white border-l border-gray-200 p-12">
-                    <div className="relative h-[420px] w-full max-w-[420px]">
+                <div className="hidden md:flex items-center justify-center bg-[linear-gradient(180deg,#de3933_0%,#ffffff_100%)] border-l border-gray-200 p-12">
+                    <div className="relative h-[250px] w-full max-w-[250px]">
                         <Image
-                            src="/DeMoyaGroup-logo.webp"
+                            src="/De-Moya-Group-Logo.png"
                             alt="Logo de De Moya Group"
                             fill
                             sizes="(min-width: 768px) 420px, 0px"
@@ -164,6 +164,24 @@ export default function LoginPage() {
                     </div>
                 </div>
             </div>
+
+            <style>{`
+                body:has(> main > .login-page) {
+                    height: 100dvh;
+                    min-height: 0;
+                }
+
+                body > main:has(> .login-page) {
+                    display: flex;
+                    flex-direction: column;
+                    min-height: 0;
+                    overflow-y: auto;
+                }
+
+                body > main > .login-page {
+                    flex-shrink: 0;
+                }
+            `}</style>
         </div>
     );
 }

@@ -45,7 +45,7 @@ function NavBar() {
             </button>
 
             <div className="hidden lg:flex items-center space-x-8">
-                <nav>
+                <nav className="text-[1.5rem]">
                     <ul className="flex items-center space-x-4">
                         <Link href="/solicitar-prestamos" className="group relative inline-block">
                             <span className="transition-colors group-hover:text-[#DE3933]">
@@ -140,7 +140,7 @@ function NavBar() {
                         transition={{ duration: 0.2 }}
                         className="absolute right-0 top-14 w-[22rem] bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 flex flex-col space-y-6 z-50 lg:hidden"
                     >
-                        <nav>
+                        <nav className="text-[1.2rem]">
                             <ul className="flex flex-col space-y-4">
                                 <Link href="/solicitar-prestamos" onClick={() => setMenuAbierto(false)} className="group relative inline-block">
                                     <span className="transition-colors group-hover:text-[#DE3933]">Solicitar Prestamo</span>

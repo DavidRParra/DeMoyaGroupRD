@@ -86,7 +86,7 @@ function Page() {
                 </p>
             </div>
 
-            <div className="md:flex md:items-center md:justify-evenly w-full pb-16">
+            <div className="w-full px-4 pb-16 lg:flex lg:items-center lg:justify-evenly lg:gap-6">
                 
                 {/* Formulario */}
                 <form 
@@ -207,14 +207,28 @@ function Page() {
 
                 </form>
 
-                <Image 
+                {/* <Image 
                     src="/DeMoyaGroupProfile.png" 
                     alt="Logo" 
                     width={200} 
                     height={100} 
                     className="mx-auto mt-8 w-[150px] md:w-[450px] md:mx-0 md:mt-0 object-contain"
-                />
+                /> */}
+
+
+
+                <iframe
+                title="Ubicación de De Moya Group en Plaza Estela"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.4049091734746!2d-70.5266024!3d19.2211773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eb02c82a9c17f63%3A0x78808c0a41f81064!2sPlaza%20Estela!5e0!3m2!1sen!2sdo!4v1796235505526!5m2!1sen!2sdo"
+                className="mx-auto mt-8 block h-[300px] w-full max-w-[600px] rounded-lg border-0 shadow-md lg:mx-0 lg:mt-0 lg:h-[450px]"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+/>
             </div>
+
+
+            
 
             {/* Modal Nativo de Respuesta */}
             {isModalOpen && (

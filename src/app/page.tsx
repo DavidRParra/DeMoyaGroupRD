@@ -4,10 +4,10 @@ import FadeIn from "@/components/FadeIn";
 
 export default function Home() {
   return (
-    <main className="flex flex-col justify-center min-h-screen py-10 md:py-0">
+    <main className="flex h-full flex-col justify-start pb-10 md:pb-0">
 
       <FadeIn>
-        <section className="relative overflow-hidden bg-gray-200 py-8 md:py-12 mt-[-2rem] md:mt-[-5rem]">
+        <section className="relative overflow-hidden bg-gray-200 pt-[10px] pb-8 md:pb-12">
           <h2 className="w-full text-center mb-6 md:mb-[3rem] text-[#DE3933] font-semibold text-[2rem] md:text-[3rem] px-4">
             Nuestros Prestamos te Ayudan en
           </h2>
