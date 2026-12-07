@@ -281,7 +281,7 @@ function Page() {
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
                                 {formData.familiares.map((ref, i) => (
                                     <div key={i} className="flex flex-col gap-2 p-3 border rounded-lg bg-gray-50">
-                                        <label className="font-medium text-gray-700">Familiar {i+1}*</label>
+                                        <label className="font-medium text-[#FB2C36]">Familiar {i+1}*</label>
                                         <input required type="text" placeholder="Nombre" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.firstName} onChange={(e) => handleRefChange('familiares', i, 'firstName', e.target.value)}/>
                                         <input required type="text" placeholder="Apellido" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.lastName} onChange={(e) => handleRefChange('familiares', i, 'lastName', e.target.value)}/>
                                         <input required type="number" placeholder="Telefono" className="border rounded-lg px-3 py-2 w-full bg-white" value={ref.phoneNumber || ''} onChange={(e) => handleRefChange('familiares', i, 'phoneNumber', e.target.value)}/>

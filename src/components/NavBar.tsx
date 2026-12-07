@@ -32,7 +32,7 @@ function NavBar() {
 
         <Link href="/" className="flex items-center space-x-2">
             <Image src="/DeMoyaGroupProfile.png" alt="De Moya Group Perfil" width={300} height={300} className="w-[5rem]"></Image>
-            <h1 className="font-bold">De Moya Group & Asociados</h1>
+            <h1 className="font-bold">De Moya Group & Asociados SRL</h1>
         </Link>
 
         <div className="relative flex items-center justify-between">
@@ -45,7 +45,7 @@ function NavBar() {
             </button>
 
             <div className="hidden lg:flex items-center space-x-8">
-                <nav className="text-[1.5rem]">
+                <nav className="text-[1.5rem] font-bold">
                     <ul className="flex items-center space-x-4">
                         <Link href="/solicitar-prestamos" className="group relative inline-block">
                             <span className="transition-colors group-hover:text-[#DE3933]">
