@@ -3,7 +3,7 @@ import Image from "next/image";
 function Page() {
     const personal = [
         { nombre: "Abel Demoya", cargo: "CEO & Fundador", imagen: "/Abel-demoya.jpeg" },
-        { nombre: "Abreu", cargo: "CIO & Gerente General De Finanzas", imagen: "/abreu.jpeg" },
+        { nombre: "Abreu", cargo: "CIO & Gerente General De Finanzas", imagen: "/Abreu.jpeg" },
         { nombre: "Josue Demoya", cargo: "Gerente de Operaciones", imagen: "/Josue-demoya.png" },
         { nombre: "TBD", cargo: "Asesora de Crédito", imagen: "/Quienes_Somos.jpg" },
     ];
@@ -31,8 +31,8 @@ function Page() {
                         </div>
 
                         <div className="flex flex-col items-center text-center">
-                            <h4 className="text-[2rem] font-bold text-gray-800">{persona.nombre}</h4>
-                            <p className="text-[1rem] text-gray-600 font-medium">{persona.cargo}</p>
+                            <h4 className="text-[2.1rem] font-bold text-gray-800">{persona.nombre}</h4>
+                            <p className="text-[1.25rem] text-gray-600 font-bold">{persona.cargo}</p>
                         </div>
                     </div>
                 ))}
