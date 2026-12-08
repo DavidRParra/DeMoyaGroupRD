@@ -49,7 +49,7 @@ export default function LoginPage() {
           <div className="flex w-full max-w-[440px] flex-col">
             <div className="mx-auto mb-4">
               <Image
-                src="/De-Moya-Logo-red.webp"
+                src="/Demoya-Logo.png"
                 alt="Logo de De Moya Group"
                 width={144}
                 height={144}
@@ -221,7 +221,7 @@ export default function LoginPage() {
         <div className="hidden items-center justify-center border-l border-gray-200 bg-[linear-gradient(180deg,#de3933_0%,#ffffff_100%)] p-12 md:flex">
           <div className="relative h-[250px] w-full max-w-[250px]">
             <Image
-              src="/De-Moya-Logo-red.webp"
+              src="/Demoya-Logo.png"
               alt=""
               fill
               sizes="(min-width: 768px) 250px, 0px"
